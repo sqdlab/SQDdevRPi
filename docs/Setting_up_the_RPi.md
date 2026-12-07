@@ -33,9 +33,9 @@ sudo apt-get install rpi.gpio
 
 Now to ensure that the [GPIO pins have an appropriate state during startup](https://www.raspberrypi.com/documentation/computers/config_txt.html#gpio-control):
 
-- Shut down the Raspberry Pi, pull the SD card out and view it on a PC (in Windows, the boot partition should be readable)
-- Locate and open `config.txt`
-- To place a GPIO pin (for example, GPIO2) into a low output state, add the line:
+- SSH into the Raspberry Pi
+- Run `sudo nano /boot/firmware/config.txt`
+- To place a GPIO pin (for example, GPIO2) into a low output state, add the line under `[all]`:
     ```
     gpio=2=op,dl
     ```
@@ -43,6 +43,7 @@ Now to ensure that the [GPIO pins have an appropriate state during startup](http
     ```
     gpio=2=op,dh
     ```
+- Note that to enable GPIO18, comment out `dtparam=audio=on`
 - Save the file and reinsert SD card back into the Raspberry Pi
 
 Note that certain multipurpose GPIO pins like the RX-UART pin will require further bootloader switches. In this case, SSH into the Raspberry Pi and [run](https://www.raspberrypi.com/documentation/computers/configuration.html):
@@ -51,4 +52,4 @@ Note that certain multipurpose GPIO pins like the RX-UART pin will require furth
 sudo raspi-config
 ```
 
-Then follow the instructions to disable features (such as UART for GPIO14/15, 1-Wire for GPIO4 etc.) on startup.
+Then follow the instructions to disable features (such as UART for GPIO14/15, 1-Wire for GPIO4 etc.) on startup. 
